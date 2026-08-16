@@ -1,0 +1,47 @@
+/* ================================
+   E-COMMERCE HERO CAROUSEL
+================================ */
+
+.home-carousel {
+  width: 100% !important;
+  height: 280px !important;
+  overflow: hidden !important;
+}
+
+.home-carousel .carousel-inner {
+  width: 100% !important;
+  height: 280px !important;
+}
+
+.home-carousel .carousel-item {
+  width: 100% !important;
+  height: 280px !important;
+}
+
+.home-carousel .carousel-item img {
+  width: 100% !important;
+  height: 280px !important;
+
+  /* THIS CROPS THE IMAGE */
+  object-fit: cover !important;
+
+  /* Crop equally from top and bottom */
+  object-position: center center !important;
+
+  display: block !important;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .home-carousel {
+    height: 190px !important;
+  }
+
+  .home-carousel .carousel-inner,
+  .home-carousel .carousel-item,
+  .home-carousel .carousel-item img {
+    height: 190px !important;
+  }
+}

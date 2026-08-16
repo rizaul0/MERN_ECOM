@@ -1,0 +1,156 @@
+.products-page {
+  min-height: 100vh;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-count {
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.filter-sidebar {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.filter-section {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.filter-title {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.product-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.product-image-container {
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.06);
+}
+
+/* =========================
+   RATING
+========================= */
+
+.product-rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  padding: 6px 9px;
+
+  border-radius: 8px;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  backdrop-filter: blur(5px);
+
+  font-size: 0.85rem;
+}
+
+/* =========================
+   OUT OF STOCK
+========================= */
+
+.out-of-stock {
+  position: absolute;
+
+  bottom: 12px;
+  left: 12px;
+
+  background: rgba(220, 53, 69, 0.9);
+
+  color: white;
+
+  padding: 5px 10px;
+
+  border-radius: 6px;
+
+  font-size: 0.8rem;
+
+  font-weight: 600;
+}
+
+/* =========================
+   PRODUCT DETAILS
+========================= */
+
+.product-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0d6efd;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 991px) {
+  .filter-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

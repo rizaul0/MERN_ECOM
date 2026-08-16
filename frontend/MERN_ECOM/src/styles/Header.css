@@ -1,0 +1,862 @@
+/* ========================================
+   HEADER
+======================================== */
+
+.shop-header {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+
+  background: white;
+
+  border-bottom: 1px solid #e5e5e5;
+
+  padding: 12px 0;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Darker navbar while searching */
+
+.shop-header.searching {
+  background: #f1f1f1;
+
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ========================================
+   HEADER CONTENT
+======================================== */
+
+.header-content {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+/* ========================================
+   LOGO
+======================================== */
+
+.shop-logo {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  text-decoration: none;
+
+  color: #111;
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.shop-logo:hover {
+  color: #0d6efd;
+}
+
+.logo-icon {
+  font-size: 27px;
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.main-nav {
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+
+  white-space: nowrap;
+}
+
+.main-nav a {
+  color: #333;
+
+  text-decoration: none;
+
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: #0d6efd;
+}
+
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.search-form {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  width: 520px;
+
+  height: 40px;
+
+  background: white;
+
+  border: 1px solid #d8d8d8;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  transition:
+    width 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+
+  z-index: 1100;
+}
+
+
+/* Search expands */
+
+.search-form.search-active {
+  width: 620px;
+
+  border-color: #0d6efd;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.18);
+
+  transform: translateY(-1px);
+}
+
+
+.search-icon {
+  padding-left: 12px;
+
+  font-size: 15px;
+
+  pointer-events: none;
+}
+
+
+.search-form input {
+  flex: 1;
+
+  min-width: 0;
+
+  height: 100%;
+
+  border: none;
+
+  outline: none;
+
+  padding: 0 10px;
+
+  font-size: 14px;
+
+  background: transparent;
+}
+
+
+/* Remove browser search X */
+
+.search-form input::-webkit-search-cancel-button {
+  display: none;
+}
+
+
+.clear-search {
+  border: none;
+
+  background: transparent;
+
+  color: #777;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  padding: 0 6px;
+}
+
+.carticon{
+  color: #333;
+
+  text-decoration: none;
+
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease;
+}
+.clear-search:hover {
+  color: #111;
+}
+
+
+.search-submit {
+  height: 100%;
+
+  border: none;
+
+  background: #0d6efd;
+
+  color: white;
+
+  padding: 0 14px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease;
+}
+
+.search-submit:hover {
+  background: #0b5ed7;
+}
+
+
+/* ========================================
+   SEARCH OVERLAY
+======================================== */
+
+.search-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.35);
+
+  z-index: 1040;
+
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   RIGHT SIDE
+======================================== */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.cart-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  text-decoration: none;
+  color: #222;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.cart-link:hover {
+  color: #0d6efd;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+
+/* ========================================
+   LOGIN / SIGN UP
+======================================== */
+
+.auth-buttons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  white-space: nowrap;
+}
+
+
+.login-button,
+.signup-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-decoration: none;
+
+  padding: 8px 14px;
+
+  border-radius: 6px;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+
+.login-button {
+  color: #0d6efd;
+
+  border: 1px solid #0d6efd;
+
+  background: white;
+}
+
+.login-button:hover {
+  background: #0d6efd;
+
+  color: white;
+}
+
+
+.signup-button {
+  color: white;
+
+  background: #0d6efd;
+
+  border: 1px solid #0d6efd;
+}
+
+.signup-button:hover {
+  background: #0b5ed7;
+}
+
+
+/* ========================================
+   PROFILE
+======================================== */
+
+.profile-dropdown {
+  position: relative;
+}
+
+
+.profile-button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  border: none;
+
+  background: transparent;
+
+  padding: 3px 5px;
+
+  cursor: pointer;
+}
+
+
+.profile-image {
+  width: 38px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+}
+
+
+.profile-name {
+  max-width: 100px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  font-size: 14px;
+
+  font-weight: 500;
+}
+
+
+.dropdown-arrow {
+  font-size: 9px;
+
+  color: #666;
+}
+
+
+.logout-button {
+  width: 100%;
+
+  border: none;
+
+  background: transparent;
+
+  text-align: left;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1200px) {
+
+  .header-content {
+    gap: 12px;
+  }
+
+  .main-nav {
+    gap: 15px;
+  }
+
+  .search-form {
+    width: 220px;
+  }
+
+  .search-form.search-active {
+    width: 300px;
+  }
+
+  .shop-logo {
+    font-size: 21px;
+  }
+
+}
+
+
+/* ========================================
+   TABLET / SMALL LAPTOP
+======================================== */
+
+@media (max-width: 992px) {
+
+  .main-nav {
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 14px;
+  }
+
+  .search-form {
+    width: 200px;
+  }
+
+  .search-form.search-active {
+    width: 260px;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .shop-header {
+    padding: 10px 0;
+  }
+
+  .header-content {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    grid-template-areas:
+      "logo right"
+      "search search";
+
+    gap: 10px;
+  }
+
+
+  /* Logo */
+
+  .shop-logo {
+    grid-area: logo;
+
+    font-size: 21px;
+  }
+
+  .logo-icon {
+    font-size: 24px;
+  }
+
+
+  /* Hide desktop navigation */
+
+  .main-nav {
+    display: none;
+  }
+
+
+  /* Right buttons */
+
+  .header-right {
+    grid-area: right;
+
+    margin-left: 0;
+  }
+
+
+  /* Search gets its own row */
+
+  .search-form {
+    grid-area: search;
+
+    width: 100%;
+
+    height: 42px;
+
+    margin: 0;
+  }
+
+
+  .search-form.search-active {
+    width: 100%;
+
+    transform: none;
+  }
+
+
+  /* Login buttons */
+
+  .auth-buttons {
+    gap: 5px;
+  }
+
+
+  .login-button,
+  .signup-button {
+    padding: 7px 10px;
+
+    font-size: 13px;
+  }
+
+
+  /* Profile */
+
+  .profile-image {
+    width: 36px;
+
+    height: 36px;
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+  .header-content {
+    gap: 8px;
+  }
+
+
+  .shop-logo {
+    font-size: 19px;
+  }
+
+
+  .login-button,
+  .signup-button {
+    padding: 6px 8px;
+
+    font-size: 12px;
+  }
+
+
+  .search-form input {
+    font-size: 13px;
+  }
+
+
+  .search-submit {
+    padding: 0 10px;
+
+    font-size: 12px;
+  }
+
+}
+
+
+/* ========================================
+   VERY SMALL PHONES
+======================================== */
+
+@media (max-width: 360px) {
+
+  .logo-icon {
+    display: none;
+  }
+
+  .shop-logo {
+    font-size: 17px;
+  }
+
+  .login-button,
+  .signup-button {
+    padding: 5px 7px;
+
+    font-size: 11px;
+  }
+
+  .search-submit {
+    display: none;
+  }
+
+}
+
+/* ========================================
+   PROFILE DROPDOWN
+======================================== */
+
+.profile-dropdown {
+  position: relative;
+}
+
+
+/* Profile button */
+
+.profile-button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  border: none;
+
+  background: transparent;
+
+  padding: 4px 7px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease;
+}
+
+.profile-button:hover,
+.profile-button.profile-active {
+  background: #f1f1f1;
+}
+
+
+/* Profile image */
+
+.profile-image {
+  width: 38px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 1px solid #ddd;
+}
+
+
+/* Profile name */
+
+.profile-name {
+  max-width: 100px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  color: #222;
+}
+
+
+/* Arrow */
+
+.dropdown-arrow {
+  font-size: 9px;
+
+  color: #666;
+
+  transition:
+    transform 0.2s ease;
+}
+
+.dropdown-arrow.arrow-up {
+  transform: rotate(180deg);
+}
+
+
+/* ========================================
+   PROFILE MENU
+======================================== */
+
+.profile-menu {
+  position: absolute;
+
+  top: calc(100% + 10px);
+
+  right: 0;
+
+  width: 210px;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 10px;
+
+  padding: 7px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.15);
+
+  z-index: 2000;
+
+  animation: profileMenuIn 0.15s ease;
+}
+
+
+@keyframes profileMenuIn {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ========================================
+   MENU ITEMS
+======================================== */
+
+.profile-menu-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border-radius: 7px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #333;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.profile-menu-item:hover {
+  background: #f3f6fa;
+
+  color: #0d6efd;
+}
+
+
+/* Logout */
+
+.logout-button {
+  font-family: inherit;
+}
+
+
+/* ========================================
+   DIVIDER
+======================================== */
+
+.profile-divider {
+  height: 1px;
+
+  background: #e5e5e5;
+
+  margin: 5px 0;
+}

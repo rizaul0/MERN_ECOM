@@ -1,0 +1,137 @@
+.checkout-page {
+  min-height: 100vh;
+}
+
+/* ==========================================
+   CHECKOUT CARD
+========================================== */
+
+.checkout-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.checkout-card .form-control {
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+
+.checkout-card .form-control:focus {
+  box-shadow: none;
+}
+
+/* ==========================================
+   PAYMENT OPTIONS
+========================================== */
+
+.payment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  border: 1px solid #ddd;
+  border-radius: 10px;
+
+  padding: 17px;
+
+  margin-bottom: 12px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.payment-option:hover {
+  border-color: #0d6efd;
+}
+
+.payment-option.selected {
+  border-color: #0d6efd;
+  background-color: #f4f8ff;
+}
+
+.payment-option input {
+  margin-top: 4px;
+}
+
+/* ==========================================
+   ORDER PRODUCTS
+========================================== */
+
+.checkout-products {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.checkout-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkout-product-image {
+  width: 65px;
+  height: 65px;
+
+  object-fit: cover;
+
+  border-radius: 8px;
+
+  background: #f5f5f5;
+}
+
+/* ==========================================
+   SUMMARY
+========================================== */
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  color: #555;
+}
+
+.discount-row {
+  color: #198754;
+  font-weight: 600;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 991px) {
+  .order-summary {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .checkout-card {
+    padding: 18px;
+  }
+
+  .checkout-product-image {
+    width: 55px;
+    height: 55px;
+  }
+}

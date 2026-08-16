@@ -1,0 +1,16 @@
+{
+  "name": "mern_e_com",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev : server": "cd backend && npm run dev",
+    "dev : client": "cd frontend/MERN_ECOM && npm run dev",
+    "dev": "concurrently \"npm run dev : server\" \"npm run dev : client\""
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^10.0.4"
+  }
+}
