@@ -1,12 +1,23 @@
-const { BrevoClient } = require("@getbrevo/brevo");
+const nodemailer = require("nodemailer");
 
-const brevo = new BrevoClient({
-  apiKey: process.env.BREVO_API_KEY,
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: Number(process.env.SMTP_PORT),
+  secure: false, // port 587 uses STARTTLS
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASSWORD,
+  },
 });
 
-// =====================================================
-// SEND EMAIL USING BREVO API
-// =====================================================
+// Test SMTP connection when server starts
+transporter.verify((error, success) => {
+  if (error) {
+    console.error("EMAIL TRANSPORTER ERROR:", error);
+  } else {
+    console.log("EMAIL TRANSPORTER READY");
+  }
+});
 
 const sendEmail = async (
   to,
@@ -15,59 +26,23 @@ const sendEmail = async (
   html = "",
   attachments = []
 ) => {
-  try {
-    // Convert Nodemailer-style attachments
-    // into Brevo API attachments
-    const brevoAttachments = attachments.map((attachment) => ({
-      name: attachment.filename,
-      content: Buffer.isBuffer(attachment.content)
-        ? attachment.content.toString("base64")
-        : Buffer.from(attachment.content).toString("base64"),
-    }));
+  const mailOptions = {
+    from: `"MERN ECOM" <${process.env.SMTP_USER}>`,
+    to,
+    subject,
+    text,
+    html,
+    attachments,
+  };
 
-    const emailData = {
-      sender: {
-        name: process.env.BREVO_SENDER_NAME || "MERN ECOM",
-        email: process.env.BREVO_SENDER_EMAIL,
-      },
+  const info = await transporter.sendMail(mailOptions);
 
-      to: [
-        {
-          email: to,
-        },
-      ],
+  console.log("EMAIL SENT SUCCESSFULLY");
+  console.log("Message ID:", info.messageId);
+  console.log("Accepted:", info.accepted);
+  console.log("Rejected:", info.rejected);
 
-      subject,
-
-      textContent: text,
-
-      htmlContent: html || `<p>${text}</p>`,
-    };
-
-    // Only add attachments if there are any
-    if (brevoAttachments.length > 0) {
-      emailData.attachment = brevoAttachments;
-    }
-
-    const result =
-      await brevo.transactionalEmails.sendTransacEmail(
-        emailData
-      );
-
-    console.log("EMAIL SENT SUCCESSFULLY");
-    console.log("Message ID:", result.messageId);
-
-    return result;
-
-  } catch (error) {
-
-    console.error(
-      "BREVO EMAIL ERROR:",
-      error.message || error
-    );
-
-    throw error;
-  }
+  return info;
 };
 
 module.exports = sendEmail;
