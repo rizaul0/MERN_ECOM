@@ -173,3 +173,9 @@ thumb
 sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/react,dotenv,node
+
+
+
+# git remote add origin git@github.com:rizaul0/MERN_ECOM.git
+# git branch -M main
+# git push -u origin main
