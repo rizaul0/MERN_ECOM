@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../config/axios";
 
 function OTP() {
   const navigate = useNavigate();
@@ -32,8 +32,8 @@ function OTP() {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/otp",
+      const response = await api.post(
+        "/api/auth/otp",
         {
           email,
           otp,

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../config/axios";
 import "../styles/Cart.css";
 
 function Cart() {
@@ -34,8 +34,8 @@ function Cart() {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(
-        "http://localhost:5000/api/cart",
+      const response = await api.get(
+        "/api/cart",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -88,8 +88,8 @@ function Cart() {
     const token = getToken();
 
     try {
-      const response = await axios.put(
-        "http://localhost:5000/api/cart",
+      const response = await api.put(
+        "/api/cart",
         {
           productId,
           quantity,
@@ -157,8 +157,8 @@ function Cart() {
     const token = getToken();
 
     try {
-      const response = await axios.delete(
-        `http://localhost:5000/api/cart/${productId}`,
+      const response = await api.delete(
+        `/api/cart/${productId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -189,8 +189,8 @@ function Cart() {
     const token = getToken();
 
     try {
-      await axios.delete(
-        "http://localhost:5000/api/cart",
+      await api.delete(
+        "/api/cart",
         {
           headers: {
             Authorization: `Bearer ${token}`,

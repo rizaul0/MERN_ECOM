@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../config/axios";
 import { Link, useNavigate } from "react-router-dom";
 import "../../styles/AdminAnalytics.css";
 
@@ -41,8 +41,8 @@ function Analytics() {
       }
 
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/analytics",
+        const response = await api.get(
+          "/api/analytics",
           {
             headers: {
               Authorization: `Bearer ${token}`,

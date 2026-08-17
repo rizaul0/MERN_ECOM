@@ -42,7 +42,7 @@ function Orders() {
 
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/orders",
+          "/api/orders",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -83,7 +83,7 @@ function Orders() {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `/api/orders/${orderId}/status`,
         {
           status: newStatus,
         },

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../config/axios";
 import "../styles/Checkout.css";
 
 
@@ -51,8 +51,8 @@ useEffect(() => {
     }
 
     try {
-      const response = await axios.get(
-        "http://localhost:5000/api/auth/profile",
+      const response = await api.get(
+        "/api/auth/profile",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -203,8 +203,8 @@ const clearCartAfterOrder = async () => {
   }
 
   try {
-    await axios.delete(
-      "http://localhost:5000/api/cart",
+    await api.delete(
+      "/api/cart",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -262,8 +262,8 @@ const clearCartAfterOrder = async () => {
           1,
       }));
 
-      const response = await axios.post(
-        "http://localhost:5000/api/payments/order",
+      const response = await api.post(
+        "/api/payments/order",
         {
           products: orderProducts,
 
@@ -331,8 +331,8 @@ const clearCartAfterOrder = async () => {
   console.log("1. RAZORPAY SUCCESS:", paymentResponse);
 
   try {
-    const verifyResponse = await axios.post(
-      "http://localhost:5000/api/payments/verify",
+    const verifyResponse = await api.post(
+      "/api/payments/verify",
       {
         razorpay_order_id:
           paymentResponse.razorpay_order_id,

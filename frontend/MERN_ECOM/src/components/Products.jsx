@@ -9,7 +9,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 
-import axios from "axios";
+import api from "../config/axios";
 
 import "../styles/Products.css";
 
@@ -83,8 +83,8 @@ function Products() {
       try {
 
         const response =
-          await axios.get(
-            "http://localhost:5000/api/products"
+          await api.get(
+            "/api/products"
           );
 
         setProducts(

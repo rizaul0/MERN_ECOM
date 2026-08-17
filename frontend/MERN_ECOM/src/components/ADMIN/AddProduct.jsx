@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../../config/axios";
 import "../../styles/AddProduct.css";
 
 function AddProduct() {
@@ -150,8 +150,8 @@ function AddProduct() {
       // SEND TO BACKEND
       // =====================================
 
-      const response = await axios.post(
-        "http://localhost:5000/api/products",
+      const response = await api.post(
+        "/api/products",
         data,
         {
           headers: {

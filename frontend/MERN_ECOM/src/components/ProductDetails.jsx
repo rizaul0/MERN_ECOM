@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../config/axios";
 import "../styles/ProductDetails.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -104,7 +104,7 @@ function ProductDetails() {
     }
 
     try {
-      await axios.post(
+      await api.post(
         `${API_URL}/cart`,
         {
           productId: product._id,
@@ -167,7 +167,7 @@ function ProductDetails() {
 
   const fetchProduct = async () => {
     try {
-      const response = await axios.get(
+      const response = await api.get(
         `${API_URL}/products/${id}`
       );
 
@@ -195,7 +195,7 @@ function ProductDetails() {
     try {
       setReviewLoading(true);
 
-      const response = await axios.get(
+      const response = await api.get(
         `${API_URL}/reviews/product/${id}`
       );
 
@@ -236,7 +236,7 @@ function ProductDetails() {
     try {
       setReviewSubmitting(true);
 
-      await axios.post(
+      await api.post(
         `${API_URL}/reviews`,
         {
           productId: id,
@@ -329,7 +329,7 @@ function ProductDetails() {
     try {
       setEditSubmitting(true);
 
-      await axios.put(
+      await api.put(
         `${API_URL}/reviews/${reviewId}`,
         {
           rating: editRating,
@@ -391,7 +391,7 @@ function ProductDetails() {
     }
 
     try {
-      await axios.delete(
+      await api.delete(
         `${API_URL}/reviews/${reviewId}`,
         {
           headers: {

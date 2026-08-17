@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../config/axios";
 import "../styles/Profileedit.css";
 
 function ProfileEdit() {
@@ -40,8 +40,8 @@ function ProfileEdit() {
       }
 
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/auth/profile",
+        const response = await api.get(
+          "/api/auth/profile",
           {
             headers: {
               Authorization:
@@ -179,8 +179,8 @@ function ProfileEdit() {
       const token =
         localStorage.getItem("token");
 
-      const response = await axios.put(
-        "http://localhost:5000/api/auth/profile",
+      const response = await api.put(
+        "/api/auth/profile",
 
         formData,
 

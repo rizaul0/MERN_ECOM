@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../config/axios";
 
 function Cards() {
   const [products, setProducts] = useState([]);
@@ -10,8 +10,8 @@ function Cards() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/products"
+        const response = await api.get(
+          "/api/products"
         );
 
         setProducts(response.data);
